@@ -23,3 +23,7 @@ Rejected alternatives: Fully automatic listing edits; requiring an API key from 
 ## 2026-11-28 / Run scheduled jobs on GitHub Actions (queue every 2h, B monitor hourly in US hours on weekdays, daily pull 21:30 UTC); commit results back; alerts.log and data/b-income/ tracked in git
 Reason: No server to maintain, manual runs from the Actions tab, results visible in git history. Estimated ~770 min/month, under the 1,000 budget. Shared concurrency group prevents overlapping runs and push races.
 Rejected alternatives: Small cloud server with cron (cost and upkeep); local Task Scheduler (PC must be on); keeping data/ and logs/ fully ignored (cloud alerts would be lost after each run).
+
+## 2026-11-28 / Alerts sent by email via Google Workspace SMTP (app password); same alert emailed at most once per day
+Reason: Leo chose email; smtplib needs no new dependency; daily dedupe stops repeated alerts from hourly jobs flooding the inbox (b-monitor would send ~48/day now).
+Rejected alternatives: Email every alert (too many); LINE/Slack/Pushover (not chosen).

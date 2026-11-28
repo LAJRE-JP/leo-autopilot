@@ -19,6 +19,10 @@ jobs:
       MARKET_DATA_API_KEY: ${{ secrets.MARKET_DATA_API_KEY }}
       NOTIFY_CHANNEL: ${{ secrets.NOTIFY_CHANNEL }}
       NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+      NOTIFY_EMAIL_FROM: ${{ secrets.NOTIFY_EMAIL_FROM }}
+      NOTIFY_EMAIL_TO: ${{ secrets.NOTIFY_EMAIL_TO }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
     steps:
       - uses: actions/checkout@v4
 

@@ -73,7 +73,8 @@ Build and test locally. Scheduled jobs run on GitHub Actions (`.github/workflows
 - Every workflow can also be run by hand: Actions tab → workflow → Run workflow.
 - Changed files are committed back as `auto: <job> <date>`, only if something changed. Run `git pull` before working locally.
 - All three share one concurrency group, so no two runs overlap.
-- Keys come only from GitHub Secrets (Settings → Secrets and variables → Actions): `MARKET_DATA_API_KEY`, `NOTIFY_CHANNEL`, `NOTIFY_TOKEN`. No broker or Anthropic keys are given to these jobs.
+- Keys come only from GitHub Secrets (Settings → Secrets and variables → Actions → New repository secret): `MARKET_DATA_API_KEY`, `NOTIFY_CHANNEL`, `NOTIFY_TOKEN`, `NOTIFY_EMAIL_FROM`, `NOTIFY_EMAIL_TO`, `SMTP_HOST`, `SMTP_PORT`. No broker or Anthropic keys are given to these jobs.
+- Alerts by email: `NOTIFY_CHANNEL=email`, Google Workspace SMTP (`smtp.gmail.com:587`, app password in `NOTIFY_TOKEN`). The same alert is emailed at most once per day; all alerts are still logged.
 - Minutes (estimate, unconfirmed): queue ~360 + b-monitor ~352 + daily-pull ~60 = ~770/month. Budget: under 1,000. Counts only for a private repo.
 - Unconfirmed: Yahoo may block or rate-limit GitHub runners. `logs/killed.json` (kill switch) does not persist between cloud runs.
 
