@@ -61,8 +61,21 @@ git worktree add ../la-C -b seg/C-trading
 Open each folder in its own VS Code window and run `claude`. Keep the main window for the control tower.
 Each session works only inside its own segment folder. Merge one branch at a time.
 
-## Where it runs
-Build and test locally. Scheduled jobs (control tower runs, daily data pulls) run on a small cloud server (cron) or GitHub Actions.
+## Cloud scheduling
+Build and test locally. Scheduled jobs run on GitHub Actions (`.github/workflows/`). Times are UTC.
+
+| Workflow | Schedule | What it does |
+|---|---|---|
+| `queue.yml` | every 2 hours | `core.queue route`, then `collect` (updates `H-control/INBOX.md`) |
+| `b-monitor.yml` | hourly 14:00–21:00, Mon–Fri | `B-income/monitor.py`; commits `data/b-income/` and `logs/alerts.log` |
+| `daily-pull.yml` | 21:30 daily (06:30 JST) | refreshes prices for B-income holdings; runs `I-listings/contracted_check.py` only if it exists |
+
+- Every workflow can also be run by hand: Actions tab → workflow → Run workflow.
+- Changed files are committed back as `auto: <job> <date>`, only if something changed. Run `git pull` before working locally.
+- All three share one concurrency group, so no two runs overlap.
+- Keys come only from GitHub Secrets (Settings → Secrets and variables → Actions): `MARKET_DATA_API_KEY`, `NOTIFY_CHANNEL`, `NOTIFY_TOKEN`. No broker or Anthropic keys are given to these jobs.
+- Minutes (estimate, unconfirmed): queue ~360 + b-monitor ~352 + daily-pull ~60 = ~770/month. Budget: under 1,000. Counts only for a private repo.
+- Unconfirmed: Yahoo may block or rate-limit GitHub runners. `logs/killed.json` (kill switch) does not persist between cloud runs.
 
 ## Build order
 1. A + H — auto-transfers set in bank/broker; control tower inbox and digest

@@ -19,3 +19,7 @@ Rejected alternatives: Leveraged strategy aiming for 300% by end of 2027.
 ## 2026-11-28 / Add Segment I (ielove listings) at autonomy 2; Anthropic API key optional
 Reason: Listing quality and freshness drive portal SEO and leads; approval gate and おとり広告 rule protect the license. API key only needed for unattended Claude calls.
 Rejected alternatives: Fully automatic listing edits; requiring an API key from the start.
+
+## 2026-11-28 / Run scheduled jobs on GitHub Actions (queue every 2h, B monitor hourly in US hours on weekdays, daily pull 21:30 UTC); commit results back; alerts.log and data/b-income/ tracked in git
+Reason: No server to maintain, manual runs from the Actions tab, results visible in git history. Estimated ~770 min/month, under the 1,000 budget. Shared concurrency group prevents overlapping runs and push races.
+Rejected alternatives: Small cloud server with cron (cost and upkeep); local Task Scheduler (PC must be on); keeping data/ and logs/ fully ignored (cloud alerts would be lost after each run).

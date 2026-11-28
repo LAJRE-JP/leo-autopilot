@@ -1,0 +1,49 @@
+name: queue
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"   # every 2 hours (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopilot-repo
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    env:
+      MARKET_DATA_API_KEY: ${{ secrets.MARKET_DATA_API_KEY }}
+      NOTIFY_CHANNEL: ${{ secrets.NOTIFY_CHANNEL }}
+      NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Route answers, then collect requests
+        run: |
+          python -m core.queue route
+          python -m core.queue collect
+
+      - name: Commit changes if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -m "auto: queue $(date -u +%F)"
+          git pull --rebase
+          git push

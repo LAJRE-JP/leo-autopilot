@@ -1,0 +1,63 @@
+name: daily-pull
+
+on:
+  schedule:
+    - cron: "30 21 * * *"   # daily 21:30 UTC (06:30 JST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopilot-repo
+  cancel-in-progress: false
+
+jobs:
+  daily-pull:
+    runs-on: ubuntu-latest
+    env:
+      MARKET_DATA_API_KEY: ${{ secrets.MARKET_DATA_API_KEY }}
+      NOTIFY_CHANNEL: ${{ secrets.NOTIFY_CHANNEL }}
+      NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Pull market data for B-income holdings
+        run: |
+          python - <<'EOF'
+          import yaml
+          from core.data import closes_and_dividends
+          with open("B-income/holdings.yaml", encoding="utf-8") as f:
+              tickers = [h["ticker"] for h in yaml.safe_load(f)["holdings"]]
+          closes, _ = closes_and_dividends(tickers, refresh=True)
+          print(closes.tail(1).T)
+          EOF
+
+      - name: I-listings contracted check (only if code exists)
+        run: |
+          if [ -f I-listings/contracted_check.py ]; then
+            python I-listings/contracted_check.py
+          else
+            echo "I-listings/contracted_check.py not found - skipped."
+          fi
+
+      - name: Commit changes if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -m "auto: daily-pull $(date -u +%F)"
+          git pull --rebase
+          git push

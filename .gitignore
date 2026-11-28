@@ -4,5 +4,7 @@ __pycache__/
 .venv/
 data/*
 !data/.gitkeep
+!data/b-income/
 logs/*
 !logs/.gitkeep
+!logs/alerts.log
