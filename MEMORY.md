@@ -15,3 +15,7 @@ Rejected alternatives: Letting Claude make discretionary buy/sell calls in the l
 ## 2026-11-28 / Trading starts at autonomy 1, capped at ¥100k, no margin or shorting
 Reason: Historical data showed 300%/13-month targets need leverage with high ruin risk.
 Rejected alternatives: Leveraged strategy aiming for 300% by end of 2027.
+
+## 2026-11-28 / Add Segment I (ielove listings) at autonomy 2; Anthropic API key optional
+Reason: Listing quality and freshness drive portal SEO and leads; approval gate and おとり広告 rule protect the license. API key only needed for unattended Claude calls.
+Rejected alternatives: Fully automatic listing edits; requiring an API key from the start.

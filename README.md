@@ -14,7 +14,8 @@ leo-autopilot/
 ├── E-content/            SNS + article monetization
 ├── F-service/            service business back office
 ├── G-products/           products and SaaS (later)
-└── H-control/            control tower: INBOX.md, DECISIONS.md, digest/
+├── H-control/            control tower: INBOX.md, DECISIONS.md, digest/
+└── I-listings/           ielove CLOUD rental listings: audits, SEO, contracted removal
 ```
 
 Each segment folder has `outbox/` (requests to Leo) and `inbox/` (Leo's answers).
@@ -29,6 +30,7 @@ Each segment folder has `outbox/` (requests to Leo) and `inbox/` (Leo's answers)
 | F-service | service-ops | 2 |
 | G-products | control-tower (tracks) | later |
 | H-control | control-tower | 3 (reporting only) |
+| I-listings | listings-ielove | 2 |
 
 Autonomy: 1 = alerts only · 2 = prepared, Leo approves · 3 = automatic within limits.
 
@@ -47,6 +49,7 @@ python -m core.queue route       # send DECISIONS.md answers to segment inboxes
 ## Setup
 1. Unzip, `git init`, first commit. Open in VS Code.
 2. `cp .env.example .env` and fill in keys (broker keys trade-only).
+   `ANTHROPIC_API_KEY` is optional — only for unattended scheduled jobs that call Claude (pay-per-use API billing). Leave it empty when running Claude via the Claude Code chat panel (covered by subscription).
 3. `pip install -r requirements.txt`
 
 ## Parallel sessions (one per segment)

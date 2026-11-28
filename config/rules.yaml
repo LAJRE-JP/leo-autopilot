@@ -52,6 +52,15 @@ service:            # Segment F
   invoice_day: 1
   payment_reminder_days: [7, 14]
 
+listings:            # Segment I
+  autonomy: 2
+  platform: ielove_cloud
+  audit: weekly
+  contracted_check: daily
+  remove_contracted_within_days: null   # Leo to set
+  languages: [ja, en]
+  accurate_info_only: true
+
 control:            # Segment H
   dashboard_refresh: daily
   alerts: [kill_switch, dividend_cut, missed_payment, stage_gate_reached]
