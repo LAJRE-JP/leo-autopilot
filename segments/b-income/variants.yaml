@@ -1,0 +1,23 @@
+# Alternative portfolios for compare.py. Each replaces only the `holdings` list of holdings.yaml;
+# benchmark, start capital, FX and costs come from holdings.yaml. Weights must follow rules.yaml.
+
+variants:
+  # Same mix, MAIN swapped for PSEC — shows how much the result depends on one lucky pick.
+  no-main:
+    - {ticker: ARCC, type: bdc,          weight: 0.1667}
+    - {ticker: PSEC, type: bdc,          weight: 0.1667}
+    - {ticker: O,    type: reit,         weight: 0.1667}
+    - {ticker: VNQ,  type: reit,         weight: 0.1667}
+    - {ticker: ETV,  type: covered_call, weight: 0.1666}
+    - {ticker: ETY,  type: covered_call, weight: 0.1666}
+
+  # 60% income, 40% plain index funds (each index fund capped at 20% by rules.yaml).
+  income60-index40:
+    - {ticker: ARCC,  type: bdc,          weight: 0.10}
+    - {ticker: MAIN,  type: bdc,          weight: 0.10}
+    - {ticker: O,     type: reit,         weight: 0.10}
+    - {ticker: VNQ,   type: reit,         weight: 0.10}
+    - {ticker: ETV,   type: covered_call, weight: 0.10}
+    - {ticker: ETY,   type: covered_call, weight: 0.10}
+    - {ticker: VTSMX, type: index_us,     weight: 0.20}
+    - {ticker: VGTSX, type: index_exus,   weight: 0.20}

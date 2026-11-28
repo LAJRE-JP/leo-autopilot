@@ -1,0 +1,23 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../core"
+		},
+		{
+			"path": "../config"
+		},
+		{
+			"path": "../data"
+		},
+		{
+			"path": "../logs"
+		},
+		{
+			"path": "../segments"
+		}
+	],
+	"settings": {}
+}

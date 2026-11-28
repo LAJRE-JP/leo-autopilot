@@ -1,0 +1,35 @@
+# Segment B — income portfolio used by backtest.py (and later by the daily job).
+# Sample portfolio for testing. Limits (max weight, min holdings) come from config/rules.yaml.
+# Weights must sum to 1.0.
+
+name: sample-income-v1
+start_capital_usd: 100000
+
+holdings:
+  # BDCs (business development companies)
+  - {ticker: ARCC, type: bdc,         weight: 0.1667}
+  - {ticker: MAIN, type: bdc,         weight: 0.1667}
+  # REITs
+  - {ticker: O,    type: reit,        weight: 0.1667}
+  - {ticker: VNQ,  type: reit,        weight: 0.1667}
+  # Covered-call funds (closed-end; used because covered-call ETFs like JEPI start after 2008)
+  - {ticker: ETV,  type: covered_call, weight: 0.1666}
+  - {ticker: ETY,  type: covered_call, weight: 0.1666}
+
+benchmark:
+  # All-world index. ACWI starts 2008-03-28; before that a 60/40 blend of
+  # Vanguard US total market (VTSMX) and ex-US (VGTSX) index funds is used.
+  ticker: ACWI
+  proxy_before_start: {VTSMX: 0.60, VGTSX: 0.40}
+
+fx: USDJPY=X
+
+# Cost and tax assumptions for the backtest. All UNCONFIRMED — check with your broker / tax advisor.
+costs:
+  us_withholding_pct: 0.10      # US tax on dividends, Japan treaty rate (may differ for REIT/BDC payouts)
+  jp_dividend_tax_pct: 0.20315  # Japan tax on dividends in a taxable account; set 0 for NISA
+  commission_pct: 0.00495       # typical online-broker US stock commission (cap ignored)
+  fx_spread_jpy: 0.25           # yen per dollar, charged on each USD<->JPY conversion
+
+# Optional: actual shares held, for the daily monitor's weight check. Leave empty until you buy.
+positions: {}

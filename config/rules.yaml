@@ -1,0 +1,61 @@
+# All rules and limits. Edit here only. Amounts in JPY unless noted.
+# autonomy: 1 = alerts only, 2 = prepare + Leo approves, 3 = automatic within limits
+
+global:
+  currency: JPY
+  kill_switch_alert_channel: phone   # set in .env
+  weekly_review_day: Sunday
+
+capital:            # Segment A — bank/broker settings, tracked only
+  monthly_savings: 60000
+  split:
+    index_core: 0.50
+    property_bucket: 0.25
+    business_reinvest: 0.15
+    buffer_topup: 0.10
+  buffer_target: 600000
+  buffer_floor: 300000          # never invest below this
+
+income:             # Segment B
+  autonomy: 2
+  max_single_holding_pct: 0.20
+  min_holdings: 5
+  alert_on_dividend_cut: true
+  rebalance: quarterly
+  drift_band_pct: 0.05
+
+trading:            # Segment C
+  autonomy: 1
+  capital_cap: 100000
+  margin: false
+  shorting: false
+  max_position_pct: 0.25
+  stop_if_drawdown_pct: 0.20
+  stop_if_trails_index_months: 6
+  require_backtest_years: 10
+  require_paper_months: 3
+
+property:           # Segment D
+  autonomy: 1
+  min_gross_yield_pct: null     # set before enabling
+  max_price: null
+  areas: []
+
+content:            # Segment E
+  autonomy: 2                   # drafts prepared, Leo approves posts
+  languages: [en, ja]
+  disclose_affiliates: true
+  no_specific_buy_calls: true
+
+service:            # Segment F
+  autonomy: 2
+  invoice_day: 1
+  payment_reminder_days: [7, 14]
+
+control:            # Segment H
+  dashboard_refresh: daily
+  alerts: [kill_switch, dividend_cut, missed_payment, stage_gate_reached]
+  stage_gates:
+    stage_2: {buffer: 600000, side_income_monthly: 200000}
+    stage_3: {pillars_live: 2}
+    stage_4: {stage_3_asset_cashflow_positive: true}
