@@ -16,3 +16,9 @@
 {"at": "2026-11-28T08:14:12", "segment": "income", "kind": "data_error", "message": "VNQ: 'dividend_cut_pct'"}
 {"at": "2026-11-28T08:14:12", "segment": "income", "kind": "data_error", "message": "ETV: 'dividend_cut_pct'"}
 {"at": "2026-11-28T08:14:12", "segment": "income", "kind": "data_error", "message": "ETY: 'dividend_cut_pct'"}
+{"at": "2026-11-28T08:16:26", "segment": "income", "kind": "data_error", "message": "ARCC: 'dividend_cut_pct'"}
+{"at": "2026-11-28T08:16:26", "segment": "income", "kind": "data_error", "message": "MAIN: 'dividend_cut_pct'"}
+{"at": "2026-11-28T08:16:26", "segment": "income", "kind": "data_error", "message": "O: 'dividend_cut_pct'"}
+{"at": "2026-11-28T08:16:26", "segment": "income", "kind": "data_error", "message": "VNQ: 'dividend_cut_pct'"}
+{"at": "2026-11-28T08:16:26", "segment": "income", "kind": "data_error", "message": "ETV: 'dividend_cut_pct'"}
+{"at": "2026-11-28T08:16:26", "segment": "income", "kind": "data_error", "message": "ETY: 'dividend_cut_pct'"}
