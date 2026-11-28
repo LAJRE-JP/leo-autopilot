@@ -1,6 +1,6 @@
 """Compare the main portfolio (holdings.yaml) with the variants in variants.yaml, after costs.
 
-Run from the repo root:  python segments/b-income/compare.py [--gross]
+Run from the repo root:  python B-income/compare.py [--gross]
 """
 from __future__ import annotations
 import argparse

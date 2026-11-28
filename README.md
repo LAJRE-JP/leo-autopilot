@@ -50,7 +50,7 @@ python -m core.queue route       # send DECISIONS.md answers to segment inboxes
 1. Unzip, `git init`, first commit. Open in VS Code.
 2. `cp .env.example .env` and fill in keys (broker keys trade-only).
    `ANTHROPIC_API_KEY` is optional — only for unattended scheduled jobs that call Claude (pay-per-use API billing). Leave it empty when running Claude via the Claude Code chat panel (covered by subscription).
-3. `pip install -r requirements.txt`
+3. `python -m pip install -r requirements.txt`
 
 ## Parallel sessions (one per segment)
 ```

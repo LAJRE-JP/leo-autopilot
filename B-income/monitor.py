@@ -9,7 +9,7 @@ Alerts (via core.notify, thresholds from config/rules.yaml `income:`):
   - weight_cap:       a held position above max_single_holding_pct (needs `positions:` in holdings.yaml)
   - data_stale:       latest price older than stale_data_days
 
-Read-only: it never trades. Run from the repo root:  python segments/b-income/monitor.py
+Read-only: it never trades. Run from the repo root:  python B-income/monitor.py
 """
 from __future__ import annotations
 import logging
@@ -21,7 +21,7 @@ import pandas as pd
 import yaml
 import yfinance as yf
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 

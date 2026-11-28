@@ -16,9 +16,9 @@ Not modelled: capital gains tax on rebalance sales, commission caps, foreign tax
 Dividends are credited at the ex-date close.
 
 Run from the repo root:
-  python segments/b-income/backtest.py                       # holdings.yaml, with costs
-  python segments/b-income/backtest.py --gross               # without costs
-  python segments/b-income/backtest.py path/to/other.yaml
+  python B-income/backtest.py                       # holdings.yaml, with costs
+  python B-income/backtest.py --gross               # without costs
+  python B-income/backtest.py path/to/other.yaml
 """
 from __future__ import annotations
 import argparse
@@ -31,7 +31,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 

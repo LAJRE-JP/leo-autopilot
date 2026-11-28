@@ -13,10 +13,10 @@ Autonomy 2 (prepared, Leo approves). Limits in `config/rules.yaml` under `income
 
 ## Run (from the repo root)
 ```
-python segments/b-income/backtest.py            # after costs
-python segments/b-income/backtest.py --gross    # before costs
-python segments/b-income/compare.py
-python segments/b-income/monitor.py
+python B-income/backtest.py            # after costs
+python B-income/backtest.py --gross    # before costs
+python B-income/compare.py
+python B-income/monitor.py
 ```
 Output goes to `data/b-income/`. Alerts are appended to `logs/alerts.log`.
 
