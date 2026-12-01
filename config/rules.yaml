@@ -21,6 +21,10 @@ income:             # Segment B
   max_single_holding_pct: 0.20
   min_holdings: 5
   alert_on_dividend_cut: true
+  dividend_cut_pct: 0.10        # alert: last payment or 12-month total down 10%+
+  dividend_watch_pct: 0.05      # softer alert: last payment down 5%+ (fires on ETF payout swings)
+  yield_range_pct: [0.03, 0.15] # alert: trailing yield outside 3-15%
+  stale_data_days: 5            # alert: latest price older than 5 calendar days (worst normal case is 4)
   rebalance: quarterly
   drift_band_pct: 0.05
 
