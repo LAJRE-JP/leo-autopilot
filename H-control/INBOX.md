@@ -1,4 +1,4 @@
-# INBOX — 2026-12-04
+# INBOX — 2026-12-05
 
 0 open request(s). Answer in DECISIONS.md as `ID: answer`.
 
