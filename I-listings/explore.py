@@ -28,20 +28,29 @@ SITES = {
                "id": "IELOVE_LOGIN_ID", "pw": "IELOVE_PASSWORD"},
     "itandi": {"url": "https://itandibb.com/top",
                "id": "ITANDI_LOGIN_ID", "pw": "ITANDI_PASSWORD"},
-    "reins": {"url": "https://system.reins.jp/",
+    # REINS serves an empty page to headless browsers: run with --show. Start page -> #login-button -> login form.
+    "reins": {"url": "https://system.reins.jp/", "pre_login": "#login-button",
               "id": "REINS_USER_ID", "pw": "REINS_PASSWORD"},
 }
 
 
 def dump(page, out: Path, name: str) -> None:
+    """Save the page. Typed values are blanked first so no ID or password is ever written to disk."""
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"{name}.html").write_text(page.content(), encoding="utf-8")
-    page.screenshot(path=str(out / f"{name}.png"), full_page=True)
+    page.eval_on_selector_all(
+        "input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), textarea",
+        """els => { window.__typed = new Map();
+                    els.forEach(e => { window.__typed.set(e, e.value); e.value = ''; e.setAttribute('value', ''); }); }""")
+    html = page.content()
     fields = page.eval_on_selector_all(
         "input, select, textarea, button, a[href]",
         """els => els.slice(0, 300).map(e => ({tag: e.tagName.toLowerCase(), type: e.type || '',
-             name: e.name || '', id: e.id || '', text: (e.innerText || e.value || '').trim().slice(0, 40),
+             name: e.name || '', id: e.id || '',
+             text: (e.tagName === 'INPUT' || e.tagName === 'TEXTAREA') ? '' : (e.innerText || '').trim().slice(0, 40),
              href: e.getAttribute('href') || ''}))""")
+    page.evaluate("() => { if (window.__typed) { window.__typed.forEach((v, e) => { e.value = v; }); delete window.__typed; } }")
+    (out / f"{name}.html").write_text(html, encoding="utf-8")
+    page.screenshot(path=str(out / f"{name}.png"), full_page=True)
     (out / f"{name}.fields.json").write_text(json.dumps(fields, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"  saved {name}: {page.url}")
 
@@ -76,6 +85,13 @@ def main() -> None:
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         goto(site, page, cfg["url"])
         dump(page, out, "01_start")
+        if cfg.get("pre_login") and page.locator(cfg["pre_login"]).count():
+            if site == "reins":
+                reins_counter.hit()
+            page.click(cfg["pre_login"])
+            page.wait_for_load_state("networkidle")
+            page.wait_for_timeout(2000)
+            dump(page, out, "01b_login_page")
         if page.locator("input[type=password]:visible").count():
             started = time.time()
             if site == "reins":
