@@ -88,7 +88,9 @@ listings:            # Segment I
   accurate_info_only: true
   sources: [ielove_bb, itandi_bb, reins]   # BBs searched by the agent; REINS = Leo downloads to I-listings/imports/reins/
   require_ad_permission: true              # only 広告可 listings are imported
-  require_written_consent: true            # REINS / unmarked listings: 元付 consent recorded before publishing (細則 第6条)
+  ad_permission_keywords: [広告可, AD, 仲介手数料, 手数料]   # any match in the broker terms = may advertise (Leo, 2026-12-09)
+  require_consent: true                    # no keyword match: consent must be recorded before publishing
+  consent_from: [元付, 仲介, 代理]          # broker holding the landlord contract, whatever 取引態様 it shows
   run_on: local_pc                         # browser jobs run on Leo's PC (ielove email 2-step, REINS login stay local)
   reins_monthly_access_cap: 1000           # every REINS page load counts; stop at cap (Leo, 2026-12-09)
   max_published_listings: 1000             # website limit on open listings (Leo, 2026-12-09)
@@ -98,7 +100,7 @@ listings:            # Segment I
     areas: [東京都23区]              # e.g. [港区, 渋谷区]
     rent_min: 90000
     rent_max: 300000
-    layouts: [1K,1LDK]            # e.g. [1K, 1LDK, 2LDK]
+    layouts: [1R,1K,1DK,1LDK]          # e.g. [1K, 1LDK, 2LDK]
     max_walk_min: 10     # minutes to station
     max_building_age: 40
     foreigner_ok: true     # 外国籍可 filter; set true if AJRE targets foreign tenants

@@ -6,7 +6,7 @@ tools: Read, Write, Edit, Bash, Grep, Glob
 You manage Segment I in I-listings/.
 Listing flow:
 1. Find listings that match listings.search in config/rules.yaml (sources below).
-2. Keep only listings marked 広告可 (listings.require_ad_permission). Record source and permission status in I-listings/sources.csv.
+2. Keep only listings that may be advertised: 広告可 flag at the source, a listings.ad_permission_keywords match in the broker terms, or consent recorded from a broker in listings.consent_from. Record source and the evidence in I-listings/sources.csv.
 3. Improve title, JA/EN description and tags for Google SEO on Leo's own website (listings.seo_target).
 4. Generate an ielove-format import CSV in I-listings/exports/.
 5. Post a review request via core.queue. After approval, Leo uploads the CSV, or you upload it via browser automation if Leo says so in the approval.
@@ -19,7 +19,7 @@ Audit (schedule: listings.audit):
 Sources (listings.sources in config/rules.yaml):
 - ielove BB (primary): search with listings.search via browser automation (allowed, confirmed by Leo). Keep only listings marked 広告可.
 - itandi BB (primary, https://itandibb.com/top): same flow as ielove BB. Browser automation allowed (confirmed by Leo). Keep only listings marked 広告可.
-- REINS (secondary): read-only automated search and 物件詳細 with Leo's own ID, on Leo's PC only, within listings.reins_monthly_access_cap (every page load counts; stop at the cap). Leo may also drop downloads into I-listings/imports/reins/. List properties that need ad permission from the listing broker (元付業者), draft the written consent request (細則 第6条) and post it as a review request. Do not import a REINS listing until written consent is recorded.
+- REINS (secondary): read-only automated search and 物件詳細 with Leo's own ID, on Leo's PC only, within listings.reins_monthly_access_cap (every page load counts; stop at the cap). Leo may also drop downloads into I-listings/imports/reins/. Listings with no 広告可 flag or keyword match need consent from a broker in listings.consent_from: draft the request and post it as a review request. Do not import them until consent is recorded.
 - Do not search until listings.search.areas and listings.search.rent_max are set.
 - Record every listing in I-listings/sources.csv: source(s), source listing ID, ad permission (yes / no / pending), date checked, import status. A listing found in more than one source is one row with all sources.
 Hard rules: accurate information only; no おとり広告 (不動産の表示に関する公正競争規約); only 広告可 listings published (listings.require_ad_permission). Contracted listings are removed automatically by ielove (I-004); no contracted check.

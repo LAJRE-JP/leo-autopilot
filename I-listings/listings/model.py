@@ -32,7 +32,10 @@ class Listing:
     deposit: str = ""                   # as shown, e.g. "0円" / "1ヶ月"
     key_money: str = ""
     transaction_type: str = ""         # 一般媒介 / 専任 / 貸主 ...
-    ad_permission: str = "unknown"      # yes | no | pending | unknown
+    ad_permission: str = "unknown"      # yes | no | pending | unknown (explicit flag at the source)
+    broker_terms: str = ""              # text addressed to brokers: 仲介業者様へ, 広告料, 手数料 split, 客付けメッセージ
+    ad_evidence: str = ""               # why the listing may be advertised (keyword match or consent record)
+    consent_by: str = ""                # role of the broker who gave consent: 元付 / 仲介 / 代理
     foreigner_ok: Optional[bool] = None
     available: Optional[bool] = None    # None = not checked
     equipment: list[str] = field(default_factory=list)

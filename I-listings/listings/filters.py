@@ -1,5 +1,7 @@
 """Check a listing against listings.search and the ad-permission rules in config/rules.yaml."""
 from __future__ import annotations
+import re
+import unicodedata
 from datetime import date
 
 from .model import Listing
@@ -28,13 +30,41 @@ def _age_years(built_ym: str, today: date) -> float | None:
     return (today.year - y) + (today.month - m) / 12
 
 
-def check(listing: Listing, search: dict, require_ad_permission: bool,
-          today: date | None = None) -> list[str]:
-    """Return the reasons the listing fails. Empty list = it matches.
+def _keyword_hit(text: str, keyword: str) -> bool:
+    text = unicodedata.normalize("NFKC", text)
+    keyword = unicodedata.normalize("NFKC", keyword)
+    if keyword.isascii() and keyword.isalpha():
+        # "AD" as its own word only (not inside ADDRESS etc.)
+        return re.search(rf"(?<![A-Za-z]){re.escape(keyword)}(?![A-Za-z])", text, re.I) is not None
+    return keyword in text
+
+
+def ad_permission(listing: Listing, lrules: dict) -> str:
+    """Return the evidence that the listing may be advertised, or "" if there is none.
+
+    Order: explicit 広告可 flag at the source, keyword in the broker terms,
+    recorded consent from a broker in listings.consent_from.
+    """
+    if listing.ad_permission == "yes":
+        return "source flag: 広告可"
+    if listing.ad_permission == "no":
+        return ""
+    for kw in lrules.get("ad_permission_keywords") or []:
+        if _keyword_hit(listing.broker_terms, kw):
+            return f"keyword: {kw}"
+    if listing.consent_by and listing.consent_by in (lrules.get("consent_from") or []):
+        return f"consent: {listing.consent_by}"
+    return ""
+
+
+def check(listing: Listing, lrules: dict, today: date | None = None) -> list[str]:
+    """Return the reasons the listing fails listings rules. Empty list = it may be published.
 
     Unknown values fail with a reason, so nothing is published on missing data.
+    Sets listing.ad_evidence when ad permission is found.
     """
     today = today or date.today()
+    search = lrules.get("search") or {}
     fails: list[str] = []
 
     areas = search.get("areas") or []
@@ -72,8 +102,10 @@ def check(listing: Listing, search: dict, require_ad_permission: bool,
     if search.get("foreigner_ok") and listing.foreigner_ok is not True:
         fails.append("外国籍可: " + ("no" if listing.foreigner_ok is False else "unknown"))
 
-    if require_ad_permission and listing.ad_permission != "yes":
-        fails.append(f"広告可: {listing.ad_permission}")
+    if lrules.get("require_ad_permission") or lrules.get("require_consent"):
+        listing.ad_evidence = ad_permission(listing, lrules)
+        if not listing.ad_evidence:
+            fails.append("広告可: no flag, keyword or consent")
 
     if listing.available is False:
         fails.append("not available")
