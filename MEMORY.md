@@ -28,6 +28,10 @@ Rejected alternatives: Small cloud server with cron (cost and upkeep); local Tas
 Reason: Leo chose email; smtplib needs no new dependency; daily dedupe stops repeated alerts from hourly jobs flooding the inbox (b-monitor would send ~48/day now).
 Rejected alternatives: Email every alert (too many); LINE/Slack/Pushover (not chosen).
 
+## 2026-11-30 / Segment D criteria set: cash-flow goal, ≥10% gross, ≥7% net, whole buildings ≥4 units, 新耐震 (permit from 1981-06), within 法定耐用年数, ≤10 min walk, near Tokyo (Tama, Saitama, Chiba, Kanagawa); 20% down + 8% costs, LTV ≤80%, DSCR ≥1.3, positive cash flow at 4% stress; available cash ¥500k → max price ¥1.78M; autonomy 1
+Reason: Leo's goal and limits; loan term capped at remaining useful life so old buildings fail on cash flow rather than a hard age cutoff.
+Rejected alternatives: Price-growth goal (central Tokyo ~3.5–5% gross conflicts with 10%); single units (rarely 10% with 新耐震 + remaining life); regional cities (Leo chose near Tokyo).
+
 ## 2026-12-01 / Add missing B-income monitor thresholds to rules.yaml (dividend_cut_pct 0.10, dividend_watch_pct 0.05, yield_range_pct [0.03, 0.15], stale_data_days 5)
 Reason: monitor.py read four keys absent from rules.yaml, so every run failed with KeyError since 2026-11-28 and all B alerts were off. Values for the first three come from B-income/README; stale_data_days 5 = worst normal price age (4 days, holiday weekend) + 1 day margin.
 Rejected alternatives: stale_data_days 3-4 (false alarms on holiday weeks / no margin); 7 (dead feed unnoticed about a week); hardcoding defaults in monitor.py (CLAUDE.md: limits live only in rules.yaml).

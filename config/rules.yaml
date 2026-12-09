@@ -41,9 +41,32 @@ trading:            # Segment C
 
 property:           # Segment D
   autonomy: 1
-  min_gross_yield_pct: null     # set before enabling
-  max_price: null
-  areas: []
+  goal: cash_flow                 # cash_flow | price_growth
+  # Price and financing
+  available_cash: 500000          # Leo, 2026-11-30
+  max_price: 1780000              # = available_cash / (min_down_payment_pct + purchase_cost_pct)
+  min_down_payment_pct: 0.20
+  purchase_cost_pct: 0.08         # 諸費用 estimate, paid in cash (unconfirmed)
+  max_ltv: 0.80
+  loan_rate_assumed_pct: 3.0      # unconfirmed, replace with bank quote
+  loan_rate_stress_pct: 4.0
+  loan_term_max_years: 20         # actual term = min(this, remaining useful life)
+  min_dscr: 1.3
+  require_positive_cash_flow_at_stress: true
+  # Yield
+  min_gross_yield_pct: 10.0
+  min_net_yield_pct: 7.0
+  # Location
+  areas: [tokyo_tama, saitama, chiba, kanagawa]   # near Tokyo
+  max_walk_min: 10
+  # Building
+  building_type: whole_building   # whole_building | unit | both
+  min_units: 4
+  earthquake_standard: shin_taishin
+  shin_taishin_permit_from: 1981-06-01   # 建築確認 date, not completion
+  must_be_within_useful_life: true
+  useful_life_years: {rc: 47, src: 47, heavy_steel: 34, light_steel: 27, wood: 22}
+  structures_allowed: [rc, src, heavy_steel, light_steel, wood]   # useful-life + cash-flow rules filter
 
 content:            # Segment E
   autonomy: 2                   # drafts prepared, Leo approves posts
