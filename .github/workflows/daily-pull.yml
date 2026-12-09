@@ -45,14 +45,6 @@ jobs:
           print(closes.tail(1).T)
           EOF
 
-      - name: I-listings contracted check (only if code exists)
-        run: |
-          if [ -f I-listings/contracted_check.py ]; then
-            python I-listings/contracted_check.py
-          else
-            echo "I-listings/contracted_check.py not found - skipped."
-          fi
-
       - name: Commit changes if any
         run: |
           git config user.name "github-actions[bot]"

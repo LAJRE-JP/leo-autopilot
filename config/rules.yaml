@@ -83,8 +83,7 @@ listings:            # Segment I
   autonomy: 2
   platform: ielove_cloud
   audit: daily
-  contracted_check: daily
-  remove_contracted_within_days: null   # Leo to set
+  seo_target: own_website                  # Google SEO on Leo's own website (I-003)
   languages: [ja, en]
   accurate_info_only: true
   sources: [ielove_bb, itandi_bb, reins]   # BBs searched by the agent; REINS = Leo downloads to I-listings/imports/reins/

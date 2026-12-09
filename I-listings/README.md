@@ -6,11 +6,18 @@ Segment I. Keeps AJRE rental listings on ielove CLOUD accurate, fresh and findab
 - Autonomy: 2 — drafts prepared, Leo approves before any live listing changes
 - Rules: `listings:` in `config/rules.yaml`
 
-## Loops
-- Weekly audit: missing fields, photo count and order, description length and keywords, last update date, EN version. Score each listing and draft improvements (title, JA/EN description, feature tags, photo order).
-- Review: drafts posted as review requests via `core.queue`. Applied only after approval (CSV import if available, otherwise browser automation).
-- Daily: flag contracted (成約済) listings still published; post as urgent alert.
-- Weekly report: inquiries per listing, response time, listings with views but no inquiries.
+## Listing flow
+1. Find listings matching `listings.search`.
+2. Keep only 広告可 listings; record source and permission status in `sources.csv`.
+3. Improve title, JA/EN description and tags for Google SEO on Leo's own website (`listings.seo_target`).
+4. Generate an ielove-format import CSV in `exports/`.
+5. Post a review request via `core.queue`. After approval Leo uploads it, or the agent uploads via browser if Leo says so in the approval.
+
+CSV import is the main route. Browser automation only for changes CSV cannot handle. Every live change needs approval and is logged in `changes.csv`.
+
+## Audit (`listings.audit`)
+- Audit existing listings from Leo's ielove CLOUD CSV export in `imports/`: missing fields, photo count and order, description length and keywords, last update date, EN version. Improvements posted as review requests.
+- Report: inquiries per listing, response time, listings with views but no inquiries.
 
 ## Sources
 Set in `listings.sources`. Search conditions in `listings.search` (no search until `areas` and `rent_max` are set).
@@ -18,17 +25,19 @@ Set in `listings.sources`. Search conditions in `listings.search` (no search unt
 - **itandi BB** (primary, https://itandibb.com/top): same as ielove BB.
 - **REINS** (secondary): Leo downloads search results into `imports/reins/`. Agent processes them and lists properties that need an ad-permission check with the listing broker. Imported only after permission is confirmed.
 - Every listing is recorded in `sources.csv` (source, source ID, ad permission, date checked, import status).
-- ielove CLOUD import prepared as direct import from BB if supported, otherwise CSV. Applied only after approval.
+- ielove CLOUD import prepared as CSV in `exports/`. Applied only after approval.
 
 ## Hard rules
 - Accurate information only.
 - Only 広告可 listings are published.
 - No おとり広告 (不動産の表示に関する公正競争規約).
-- Contracted listings removed within `listings.remove_contracted_within_days`.
+- Contracted listings are removed automatically by ielove; no contracted check.
 
 ## Files
 - `inbox/` — Leo's answers (read at session start)
 - `outbox/` — requests to Leo
 - `changes.csv` — log of every applied listing change
 - `sources.csv` — source and ad-permission status per listing
+- `exports/` — ielove import CSVs for review
+- `imports/` — Leo's ielove CLOUD CSV export (for the audit)
 - `imports/reins/` — REINS downloads from Leo (not committed to git)
