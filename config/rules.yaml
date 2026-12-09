@@ -64,6 +64,16 @@ listings:            # Segment I
   remove_contracted_within_days: null   # Leo to set
   languages: [ja, en]
   accurate_info_only: true
+  sources: [ielove_bb, itandi_bb, reins]   # BBs searched by the agent; REINS = Leo downloads to I-listings/imports/reins/
+  require_ad_permission: true              # only 広告可 listings are imported
+  search:                                  # agent does not search until areas and rent_max are set
+    areas: []              # e.g. [港区, 渋谷区]
+    rent_min: null
+    rent_max: null
+    layouts: []            # e.g. [1K, 1LDK, 2LDK]
+    max_walk_min: null     # minutes to station
+    max_building_age: null
+    foreigner_ok: null     # 外国籍可 filter; set true if AJRE targets foreign tenants
 
 control:            # Segment H
   dashboard_refresh: daily

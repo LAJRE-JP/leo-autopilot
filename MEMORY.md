@@ -31,3 +31,7 @@ Rejected alternatives: Email every alert (too many); LINE/Slack/Pushover (not ch
 ## 2026-12-01 / Add missing B-income monitor thresholds to rules.yaml (dividend_cut_pct 0.10, dividend_watch_pct 0.05, yield_range_pct [0.03, 0.15], stale_data_days 5)
 Reason: monitor.py read four keys absent from rules.yaml, so every run failed with KeyError since 2026-11-28 and all B alerts were off. Values for the first three come from B-income/README; stale_data_days 5 = worst normal price age (4 days, holiday weekend) + 1 day margin.
 Rejected alternatives: stale_data_days 3-4 (false alarms on holiday weeks / no margin); 7 (dead feed unnoticed about a week); hardcoding defaults in monitor.py (CLAUDE.md: limits live only in rules.yaml).
+
+## 2026-12-09 / Segment I sources: ielove BB and itandi BB primary (browser automation, confirmed allowed by Leo), REINS secondary (Leo downloads to I-listings/imports/reins/); only 広告可 listings imported to ielove CLOUD; REINS files not committed
+Reason: BBs mark ad permission and allow automated search; REINS listings need permission from the listing broker first; REINS data belongs to other brokers and should not be stored on GitHub.
+Rejected alternatives: REINS as primary source; automated REINS access; committing REINS downloads to git.

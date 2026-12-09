@@ -8,3 +8,5 @@ data/*
 logs/*
 !logs/.gitkeep
 !logs/alerts.log
+I-listings/imports/reins/*
+!I-listings/imports/reins/.gitkeep
