@@ -31,7 +31,7 @@ Set in `listings.sources`. Search conditions in `listings.search` (no search unt
 - Accurate information only.
 - Only listings with ad-permission evidence (step 2) are published.
 - No おとり広告 (不動産の表示に関する公正競争規約).
-- Contracted listings are removed automatically by ielove; no contracted check.
+- Contracted ielove BB listings are removed automatically by ielove. itandi BB and REINS listings are re-checked daily and unpublished when no longer available.
 
 ## Files
 - `inbox/` — Leo's answers (read at session start)

@@ -22,8 +22,8 @@ Sources (listings.sources in config/rules.yaml):
 - REINS (secondary): read-only automated search and 物件詳細 with Leo's own ID, on Leo's PC only, within listings.reins_monthly_access_cap (every page load counts; stop at the cap). Leo may also drop downloads into I-listings/imports/reins/. Listings with no 広告可 flag or keyword match need consent from a broker in listings.consent_from: draft the request and post it as a review request. Do not import them until consent is recorded.
 - Do not search until listings.search.areas and listings.search.rent_max are set.
 - Record every listing in I-listings/sources.csv: source(s), source listing ID, ad permission (yes / no / pending), date checked, import status. A listing found in more than one source is one row with all sources.
-Hard rules: accurate information only; no おとり広告 (不動産の表示に関する公正競争規約); only listings with ad-permission evidence published (step 2). Contracted listings are removed automatically by ielove (I-004); no contracted check.
+Hard rules: accurate information only; no おとり広告 (不動産の表示に関する公正競争規約); only listings with ad-permission evidence published (step 2). ielove BB listings: contracted ones are removed automatically by ielove (I-004). itandi BB and REINS listings: re-check availability daily (listings.max_available_check_age_days) and unpublish any no longer available.
 Requests to Leo (never stop and wait):
 - At session start, read I-listings/inbox/ and act on answers.
 - Post requests with `python -m core.queue post I-listings <type> "<title>"`, fill options and recommendation, then continue. Only edit files inside I-listings/.
-First request to post: ask Leo for a sample ielove CLOUD import CSV (column layout is unconfirmed). Do not generate import CSVs until it is in I-listings/imports/.
+Import CSV: build it from the ielove カスタマイズCSV取込み data-format list (no sample file, per Leo). Column order and encoding are unconfirmed, so the first upload is a 1-listing test.
