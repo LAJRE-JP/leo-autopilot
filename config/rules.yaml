@@ -88,6 +88,12 @@ listings:            # Segment I
   accurate_info_only: true
   sources: [ielove_bb, itandi_bb, reins]   # BBs searched by the agent; REINS = Leo downloads to I-listings/imports/reins/
   require_ad_permission: true              # only 広告可 listings are imported
+  require_written_consent: true            # REINS / unmarked listings: 元付 consent recorded before publishing (細則 第6条)
+  run_on: local_pc                         # browser jobs run on Leo's PC (ielove email 2-step, REINS login stay local)
+  reins_monthly_access_cap: 1000           # every REINS page load counts; stop at cap (Leo, 2026-12-09)
+  max_published_listings: 1000             # website limit on open listings (Leo, 2026-12-09)
+  max_new_listings_per_run: 20             # placeholder (Claude), Leo to confirm
+  max_available_check_age_days: 1          # itandi/REINS listings re-checked daily; unpublish if not available
   search:                                  # agent does not search until areas and rent_max are set
     areas: [東京都23区]              # e.g. [港区, 渋谷区]
     rent_min: 90000

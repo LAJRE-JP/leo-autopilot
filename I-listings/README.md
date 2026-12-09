@@ -23,7 +23,7 @@ CSV import is the main route. Browser automation only for changes CSV cannot han
 Set in `listings.sources`. Search conditions in `listings.search` (no search until `areas` and `rent_max` are set).
 - **ielove BB** (primary): agent searches by browser automation, keeps only 広告可 listings.
 - **itandi BB** (primary, https://itandibb.com/top): same as ielove BB.
-- **REINS** (secondary): Leo downloads search results into `imports/reins/`. Agent processes them and lists properties that need an ad-permission check with the listing broker. Imported only after permission is confirmed.
+- **REINS** (secondary): read-only automated search with Leo's ID, on Leo's PC, capped at `listings.reins_monthly_access_cap` page loads a month. Leo's downloads in `imports/reins/` are also processed. Listings needing ad permission get a drafted written consent request to the listing broker. Imported only after written consent is recorded.
 - Every listing is recorded in `sources.csv` (source, source ID, ad permission, date checked, import status).
 - ielove CLOUD import prepared as CSV in `exports/`. Applied only after approval.
 

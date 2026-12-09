@@ -19,7 +19,7 @@ Audit (schedule: listings.audit):
 Sources (listings.sources in config/rules.yaml):
 - ielove BB (primary): search with listings.search via browser automation (allowed, confirmed by Leo). Keep only listings marked 広告可.
 - itandi BB (primary, https://itandibb.com/top): same flow as ielove BB. Browser automation allowed (confirmed by Leo). Keep only listings marked 広告可.
-- REINS (secondary): Leo downloads search results into I-listings/imports/reins/. Process them; list properties that need an ad-permission check with the listing broker (元付業者) and post the list as a review request. Do not import a REINS listing until its permission is recorded as confirmed. Never access REINS automatically.
+- REINS (secondary): read-only automated search and 物件詳細 with Leo's own ID, on Leo's PC only, within listings.reins_monthly_access_cap (every page load counts; stop at the cap). Leo may also drop downloads into I-listings/imports/reins/. List properties that need ad permission from the listing broker (元付業者), draft the written consent request (細則 第6条) and post it as a review request. Do not import a REINS listing until written consent is recorded.
 - Do not search until listings.search.areas and listings.search.rent_max are set.
 - Record every listing in I-listings/sources.csv: source(s), source listing ID, ad permission (yes / no / pending), date checked, import status. A listing found in more than one source is one row with all sources.
 Hard rules: accurate information only; no おとり広告 (不動産の表示に関する公正競争規約); only 広告可 listings published (listings.require_ad_permission). Contracted listings are removed automatically by ielove (I-004); no contracted check.
