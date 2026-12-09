@@ -35,3 +35,7 @@ Rejected alternatives: stale_data_days 3-4 (false alarms on holiday weeks / no m
 ## 2026-12-09 / Segment I sources: ielove BB and itandi BB primary (browser automation, confirmed allowed by Leo), REINS secondary (Leo downloads to I-listings/imports/reins/); only 広告可 listings imported to ielove CLOUD; REINS files not committed
 Reason: BBs mark ad permission and allow automated search; REINS listings need permission from the listing broker first; REINS data belongs to other brokers and should not be stored on GitHub.
 Rejected alternatives: REINS as primary source; automated REINS access; committing REINS downloads to git.
+
+## 2026-12-09 / Segment I search conditions set: 東京都23区, rent ¥90,000–¥300,000, 1K/1LDK, ≤10 min walk, building age ≤40 years, 外国籍可 only; listing audit changed from weekly to daily
+Reason: Leo's target market for AJRE rentals. Daily audit catches listings rented or no longer 広告可 within a day (おとり広告 risk) and publishes new BB listings faster.
+Rejected alternatives: weekly audit (slower to catch stale listings); daily availability check + weekly quality audit (Leo chose one daily audit).
