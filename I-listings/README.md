@@ -21,7 +21,7 @@ CSV import is the main route. Browser automation only for changes CSV cannot han
 
 ## Sources
 Set in `listings.sources`. Search conditions in `listings.search` (no search until `areas` and `rent_max` are set).
-- **ielove BB** (primary): agent searches by browser automation, keeps only 広告可 listings.
+- **ielove BB** (primary): agent searches by browser automation, keeps only listings that may be advertised (step 2).
 - **itandi BB** (primary, https://itandibb.com/top): same as ielove BB.
 - **REINS** (secondary): read-only automated search with Leo's ID, on Leo's PC, capped at `listings.reins_monthly_access_cap` page loads a month. Leo's downloads in `imports/reins/` are also processed. Listings with no 広告可 flag or keyword match (`listings.ad_permission_keywords`) get a drafted consent request to the broker (元付/仲介/代理). Imported only after consent is recorded.
 - Every listing is recorded in `sources.csv` (source, source ID, ad permission, date checked, import status).
@@ -29,7 +29,7 @@ Set in `listings.sources`. Search conditions in `listings.search` (no search unt
 
 ## Hard rules
 - Accurate information only.
-- Only 広告可 listings are published.
+- Only listings with ad-permission evidence (step 2) are published.
 - No おとり広告 (不動産の表示に関する公正競争規約).
 - Contracted listings are removed automatically by ielove; no contracted check.
 

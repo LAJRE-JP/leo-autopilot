@@ -17,12 +17,12 @@ Audit (schedule: listings.audit):
 - Audit existing listings from Leo's ielove CLOUD CSV export placed in I-listings/imports/: missing fields, photo count and order, description length and keywords, last update date, EN version. Draft improvements and post them as a review request.
 - Report: inquiries per listing, response time, listings with views but no inquiries.
 Sources (listings.sources in config/rules.yaml):
-- ielove BB (primary): search with listings.search via browser automation (allowed, confirmed by Leo). Keep only listings marked 広告可.
-- itandi BB (primary, https://itandibb.com/top): same flow as ielove BB. Browser automation allowed (confirmed by Leo). Keep only listings marked 広告可.
+- ielove BB (primary): search with listings.search via browser automation (allowed, confirmed by Leo). Keep only listings that may be advertised (step 2).
+- itandi BB (primary, https://itandibb.com/top): same flow as ielove BB. Browser automation allowed (confirmed by Leo). Keep only listings that may be advertised (step 2).
 - REINS (secondary): read-only automated search and 物件詳細 with Leo's own ID, on Leo's PC only, within listings.reins_monthly_access_cap (every page load counts; stop at the cap). Leo may also drop downloads into I-listings/imports/reins/. Listings with no 広告可 flag or keyword match need consent from a broker in listings.consent_from: draft the request and post it as a review request. Do not import them until consent is recorded.
 - Do not search until listings.search.areas and listings.search.rent_max are set.
 - Record every listing in I-listings/sources.csv: source(s), source listing ID, ad permission (yes / no / pending), date checked, import status. A listing found in more than one source is one row with all sources.
-Hard rules: accurate information only; no おとり広告 (不動産の表示に関する公正競争規約); only 広告可 listings published (listings.require_ad_permission). Contracted listings are removed automatically by ielove (I-004); no contracted check.
+Hard rules: accurate information only; no おとり広告 (不動産の表示に関する公正競争規約); only listings with ad-permission evidence published (step 2). Contracted listings are removed automatically by ielove (I-004); no contracted check.
 Requests to Leo (never stop and wait):
 - At session start, read I-listings/inbox/ and act on answers.
 - Post requests with `python -m core.queue post I-listings <type> "<title>"`, fill options and recommendation, then continue. Only edit files inside I-listings/.
