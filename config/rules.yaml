@@ -96,6 +96,8 @@ listings:            # Segment I
   max_published_listings: 1000             # website limit on open listings (Leo, 2026-12-09)
   max_new_listings_per_run: 20             # placeholder (Claude), Leo to confirm
   max_available_check_age_days: 1          # itandi/REINS listings re-checked daily; unpublish if not available
+  search_strict: false                     # false: search criteria tag for review instead of rejecting (Leo, 2026-12-10)
+  search_hard: [areas]                     # always enforced: 23 wards only for now (Leo, 2026-12-10)
   search:                                  # agent does not search until areas and rent_max are set
     areas: [東京都23区]              # e.g. [港区, 渋谷区]
     rent_min: 90000

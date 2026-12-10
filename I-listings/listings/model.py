@@ -36,6 +36,7 @@ class Listing:
     broker_terms: str = ""              # text addressed to brokers: 仲介業者様へ, 広告料, 手数料 split, 客付けメッセージ
     ad_evidence: str = ""               # why the listing may be advertised (keyword match or consent record)
     consent_by: str = ""                # role of the broker who gave consent: 元付 / 仲介 / 代理
+    review_tags: list[str] = field(default_factory=list)   # soft search criteria not met or unknown
     foreigner_ok: Optional[bool] = None
     available: Optional[bool] = None    # None = not checked
     equipment: list[str] = field(default_factory=list)

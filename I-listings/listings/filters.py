@@ -60,47 +60,56 @@ def ad_permission(listing: Listing, lrules: dict) -> str:
 def check(listing: Listing, lrules: dict, today: date | None = None) -> list[str]:
     """Return the reasons the listing fails listings rules. Empty list = it may be published.
 
-    Unknown values fail with a reason, so nothing is published on missing data.
-    Sets listing.ad_evidence when ad permission is found.
+    Always hard: ad permission, availability, and criteria in listings.search_hard (area).
+    Other search criteria fail only when listings.search_strict is true; otherwise they are
+    written to listing.review_tags for Leo's review. Sets listing.ad_evidence.
     """
     today = today or date.today()
     search = lrules.get("search") or {}
     fails: list[str] = []
+    misses: list[tuple[str, str]] = []      # (criterion key in listings.search, message)
 
     areas = search.get("areas") or []
     if areas and not _in_area(listing.address, areas):
-        fails.append(f"area: {listing.address or 'unknown'}")
+        misses.append(("areas", f"area: {listing.address or 'unknown'}"))
 
     if listing.rent is None:
-        fails.append("rent: unknown")
+        misses.append(("rent_max", "rent: unknown"))
     else:
         if search.get("rent_min") is not None and listing.rent < search["rent_min"]:
-            fails.append(f"rent {listing.rent} < {search['rent_min']}")
+            misses.append(("rent_min", f"rent {listing.rent} < {search['rent_min']}"))
         if search.get("rent_max") is not None and listing.rent > search["rent_max"]:
-            fails.append(f"rent {listing.rent} > {search['rent_max']}")
+            misses.append(("rent_max", f"rent {listing.rent} > {search['rent_max']}"))
 
     layouts = search.get("layouts") or []
     if layouts and listing.layout not in layouts:
-        fails.append(f"layout: {listing.layout or 'unknown'}")
+        misses.append(("layouts", f"layout: {listing.layout or 'unknown'}"))
 
     max_walk = search.get("max_walk_min")
     if max_walk is not None:
         walks = [s.walk_min for s in listing.stations if s.walk_min is not None]
         if not walks:
-            fails.append("walk: unknown")
+            misses.append(("max_walk_min", "walk: unknown"))
         elif min(walks) > max_walk:
-            fails.append(f"walk {min(walks)} min > {max_walk}")
+            misses.append(("max_walk_min", f"walk {min(walks)} min > {max_walk}"))
 
     max_age = search.get("max_building_age")
     if max_age is not None:
         age = _age_years(listing.built_ym, today)
         if age is None:
-            fails.append("building age: unknown")
+            misses.append(("max_building_age", "building age: unknown"))
         elif age > max_age:
-            fails.append(f"building age {age:.0f} > {max_age}")
+            misses.append(("max_building_age", f"building age {age:.0f} > {max_age}"))
 
     if search.get("foreigner_ok") and listing.foreigner_ok is not True:
-        fails.append("外国籍可: " + ("no" if listing.foreigner_ok is False else "unknown"))
+        misses.append(("foreigner_ok", "外国籍可: " + ("no" if listing.foreigner_ok is False else "unknown")))
+
+    # Hard criteria reject; the rest become review tags unless search_strict is true.
+    strict = bool(lrules.get("search_strict", True))
+    hard = set(lrules.get("search_hard") or [])
+    listing.review_tags = []
+    for key, msg in misses:
+        (fails if strict or key in hard else listing.review_tags).append(msg)
 
     if lrules.get("require_ad_permission") or lrules.get("require_consent"):
         listing.ad_evidence = ad_permission(listing, lrules)

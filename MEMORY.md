@@ -63,3 +63,7 @@ Rejected alternatives: written consent for every REINS listing (slow, not automa
 ## 2026-12-10 / itandi 広告掲載可否 「要連絡」 with 広告費 (AD) shown may be advertised (example: シャンブル四谷 102A/102B, 貸主, AD 1ヶ月); 「不可」 always blocks, even with AD
 Reason: Leo: with 取引態様 貸主 the listing comes from the owner directly, and AD 1ヶ月 shows the owner wants it advertised. Consistent with the 2026-12-09 AD keyword rule; no code change needed.
 Rejected alternatives: contacting the 元付 before publishing every 要連絡 listing (slow, not automatic).
+
+## 2026-12-10 / Segment I search criteria are soft (listings.search_strict: false) except area (listings.search_hard: [areas], 23区 only for now). Misses and unknown values become review tags; ad permission, availability and the 1,000-listing cap stay hard
+Reason: Leo: criteria are preferences, not musts; start broad and narrow later. Area is a business limit (23 wards only).
+Rejected alternatives: strict criteria (rejects listings with missing data, e.g. 外国籍可 not shown on itandi detail pages); dropping the re-check entirely (no tags for review).
