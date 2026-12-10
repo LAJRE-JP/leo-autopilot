@@ -29,7 +29,9 @@ SITES = {
     "itandi": {"url": "https://itandibb.com/top",
                "id": "ITANDI_LOGIN_ID", "pw": "ITANDI_PASSWORD"},
     # REINS serves an empty page to headless browsers: run with --show. Start page -> #login-button -> login form.
+    # Login needs the 規程・ガイドライン checkbox ticked (Leo's declaration, approved 2026-12-09).
     "reins": {"url": "https://system.reins.jp/", "pre_login": "#login-button",
+              "agree": "所属機構の規程及びガイドラインを遵守します", "submit": "ログイン",
               "id": "REINS_USER_ID", "pw": "REINS_PASSWORD"},
 }
 
@@ -61,8 +63,8 @@ def goto(site: str, page, url: str) -> None:
     page.goto(url, wait_until="networkidle")
 
 
-def generic_login(page, login_id: str, password: str) -> bool:
-    """Fill the first visible text/email field and the password field, then submit."""
+def generic_login(page, login_id: str, password: str, agree: str = "", submit: str = "") -> bool:
+    """Fill the first visible text/email field and the password field, tick an agreement box, submit."""
     pw = page.locator("input[type=password]:visible").first
     if pw.count() == 0:
         return False
@@ -70,8 +72,14 @@ def generic_login(page, login_id: str, password: str) -> bool:
         "input[type=text]:visible, input[type=email]:visible, input:not([type]):visible").first
     user.fill(login_id)
     pw.fill(password)
-    pw.press("Enter")
+    if agree:
+        page.get_by_text(agree, exact=False).first.click()
+    if submit:
+        page.get_by_role("button", name=submit).first.click()
+    else:
+        pw.press("Enter")
     page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(2000)
     return True
 
 
@@ -96,7 +104,8 @@ def main() -> None:
             started = time.time()
             if site == "reins":
                 reins_counter.hit()   # the login submit is a page load too
-            generic_login(page, secret(cfg["id"]), secret(cfg["pw"]))
+            generic_login(page, secret(cfg["id"]), secret(cfg["pw"]),
+                          cfg.get("agree", ""), cfg.get("submit", ""))
             dump(page, out, "02_after_login")
             if site == "ielove" and page.locator("input[type=password]:visible").count() == 0 \
                     and "code" in page.content().lower():
