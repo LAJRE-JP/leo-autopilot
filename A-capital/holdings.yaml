@@ -14,6 +14,6 @@ holdings:
     plan:
       budget_jpy: 40000
       contributions:
-        - {amount_jpy: 20000, date: null}
-        - {amount_jpy: 20000, date: null}
+        - {amount_jpy: 20000, date: 2026-12-14}
+        - {amount_jpy: 20000, date: 2027-01-14}
       funding: credit card points, counted as cash
