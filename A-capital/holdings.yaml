@@ -1,0 +1,19 @@
+# Segment A — capital: holdings entered by hand (no ticker, not read by any script).
+
+holdings:
+  - name: セゾン資産形成の達人ファンド
+    isin: JP90C0004H04
+    owner: Leo
+    broker: tsumiki証券
+    account_name_shown: 辻原   # name shown on the tsumiki screen
+    snapshot:
+      date: 2026-12-14
+      market_value_jpy: 78376
+      gain_jpy: 6676          # +9.3%
+      cost_basis_jpy: 71700   # derived: 78,376 - 6,676
+    plan:
+      budget_jpy: 40000
+      contributions:
+        - {amount_jpy: 20000, date: null}
+        - {amount_jpy: 20000, date: null}
+      funding: credit card points, counted as cash

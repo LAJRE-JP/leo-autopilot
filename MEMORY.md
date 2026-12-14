@@ -67,3 +67,7 @@ Rejected alternatives: contacting the 元付 before publishing every 要連絡 l
 ## 2026-12-10 / Segment I search criteria are soft (listings.search_strict: false) except area (listings.search_hard: [areas], 23区 only for now). Misses and unknown values become review tags; ad permission, availability and the 1,000-listing cap stay hard
 Reason: Leo: criteria are preferences, not musts; start broad and narrow later. Area is a business limit (23 wards only).
 Rejected alternatives: strict criteria (rejects listings with missing data, e.g. 外国籍可 not shown on itandi detail pages); dropping the re-check entirely (no tags for review).
+
+## 2026-12-14 / Segment A: track Leo's セゾン資産形成の達人ファンド (JP90C0004H04) at tsumiki証券 in A-capital/holdings.yaml; add ¥40,000 as 2 × ¥20,000, funded by credit card points counted as cash
+Reason: Global equity fund, not an income holding, so it belongs in A (capital) not B; B's scripts need Yahoo tickers and would raise data_error on a Japanese investment trust. Leo chose tsumiki over Rakuten for now.
+Rejected alternatives: B-income/holdings.yaml (breaks monitor/backtest); lump-sum ¥40,000 (Leo chose two buys to spread timing).
