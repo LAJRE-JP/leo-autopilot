@@ -119,3 +119,7 @@
 {"at": "2026-12-15T19:17:19", "segment": "income", "kind": "dividend_watch", "message": "VNQ last 0.8050 vs usual 0.8700 (-7.5%); 12m 3.41 vs prior 12m 3.53 (-3.4%)"}
 {"at": "2026-12-15T19:17:19", "segment": "income", "kind": "dividend_cut", "message": "ETV last 0.1130 vs usual 0.0990 (+14.1%); 12m 1.10 vs prior 12m 1.29 (-14.3%)"}
 {"at": "2026-12-15T19:17:19", "segment": "income", "kind": "dividend_cut", "message": "ETY last 0.1090 vs usual 0.0990 (+10.1%); 12m 1.10 vs prior 12m 1.29 (-14.6%)"}
+{"at": "2026-12-15T21:04:52", "segment": "income", "kind": "dividend_cut", "message": "ARCC last 0.4800 vs usual 0.4800 (-0.0%); 12m 1.44 vs prior 12m 1.92 (-25.0%)"}
+{"at": "2026-12-15T21:04:52", "segment": "income", "kind": "dividend_watch", "message": "VNQ last 0.8050 vs usual 0.8700 (-7.5%); 12m 3.41 vs prior 12m 3.53 (-3.4%)"}
+{"at": "2026-12-15T21:04:52", "segment": "income", "kind": "dividend_cut", "message": "ETV last 0.1130 vs usual 0.0990 (+14.1%); 12m 1.10 vs prior 12m 1.29 (-14.3%)"}
+{"at": "2026-12-15T21:04:52", "segment": "income", "kind": "dividend_cut", "message": "ETY last 0.1090 vs usual 0.0990 (+10.1%); 12m 1.10 vs prior 12m 1.29 (-14.6%)"}
